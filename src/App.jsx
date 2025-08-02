@@ -4,11 +4,15 @@ import { db } from './firebase-config';
 import { collection, query, orderBy, onSnapshot, limit } from 'firebase/firestore';
 import FeedbackForm from './FeedbackForm';
 import TShirtPage from './t-shirt';
+import EventsPage from './events/EventForm';
+import JoinUs from './JoinUs';
+import GeminiChatbot from './GeminiChatbot';
 
 function App() {
   const [activeTab, setActiveTab] = useState('Events');
   const [feedbacks, setFeedbacks] = useState([]);
   const [feedbackLoading, setFeedbackLoading] = useState(true);
+  const [showChatbot, setShowChatbot] = useState(false);
 
   // Fetch feedback data
   useEffect(() => {
@@ -49,17 +53,30 @@ function App() {
     }
   ];
 
+  const toggleChatbot = () => {
+    setShowChatbot(!showChatbot);
+  };
+
   return (
     <div className="app">
       <header className="header">
-        <h1 className="logo">Technokratos</h1>
+        <div className="logo-wrapper">
+          <img 
+            src="https://example.com/csse-logo.png" // Replace with your actual logo URL
+            alt="CSSE Logo" 
+            className="logo-image"
+          />
+        </div>
         <nav className="nav">
           <ul className="nav-list">
-            {['Events', 'Notices', 'Team', 'Join Us', 'Buy T-shirt', 'Feedback','Live Gallery'].map((item) => (
+            {['Home','Events', 'Notices', 'Team', 'Join Us', 'Buy T-shirt', 'Feedback','Live Gallery'].map((item) => (
               <li
                 key={item}
                 className={`nav-item ${activeTab === item ? 'active' : ''}`}
-                onClick={() => setActiveTab(item)}
+                onClick={() => {
+                  setActiveTab(item);
+                  setShowChatbot(false); // Close chatbot when switching tabs
+                }}
               >
                 {item}
               </li>
@@ -96,11 +113,21 @@ function App() {
               )}
             </div>
           </div>
+        ) : activeTab === 'Events' ? (
+          <EventsPage />
+        ) : activeTab === 'Join Us' ? (
+          <JoinUs />
         ) : (
           <div className="centered-content">
             <section className="about-section">
               <h2>About Us</h2>
-              <h1 className="about-title">CSSE</h1>
+              <div className="logo-container">
+                <img 
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmE1Kje8g-quAjvNnhZFxMi_20wEcV2oH5Cw&s" 
+                  alt="CSSE Logo" 
+                  className="csse-logo"
+                />
+              </div>
               <p className="about-description">
                 At CSSE, we are dedicated to creating an accessible and dynamic learning environment 
                 that promotes academic and cultural excellence and continuous growth.
@@ -117,9 +144,25 @@ function App() {
             </section>
 
             <div className="action-buttons">
-              <button className="join-button">Join Us</button>
-              <button className="about-button">About MMMUT</button>
+              <button 
+                className="join-button"
+                onClick={() => setActiveTab('Join Us')}
+              >
+                Join Us
+              </button>
+              <button 
+                className="chatbot-toggle-button"
+                onClick={toggleChatbot}
+              >
+                {showChatbot ? 'Hide Assistant' : 'Ask Our AI Assistant'}
+              </button>
             </div>
+
+            {showChatbot && (
+              <div className="chatbot-container">
+                <GeminiChatbot />
+              </div>
+            )}
 
             <section className="home-feedback-section">
               <h2>Recent Community Feedback</h2>

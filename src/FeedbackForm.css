@@ -1,60 +1,97 @@
+/* FeedbackForm.css */
+:root {
+  --primary: #4361ee;
+  --primary-light: #4895ef;
+  --secondary: #3f37c9;
+  --dark: #1b263b;
+  --light: #f8f9fa;
+  --success: #4cc9f0;
+  --star-filled: #f8961e;
+  --star-empty: #e9ecef;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 .feedback-page {
   min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   padding: 2rem;
-  background-color: #f5f7fa;
-  max-width: 100vh;
 }
 
 .feedback-container {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  padding: 2.5rem;
-  margin-bottom: 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 3rem;
+  width: 100%;
   max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
+  animation: fadeIn 0.5s ease-out;
 }
 
-.feedback-container h2,
-.feedback-list-container h2 {
-  color: #2c3e50;
-  margin-bottom: 1.5rem;
+.feedback-header {
   text-align: center;
-  font-size: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.feedback-header h2 {
+  color: var(--dark);
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.feedback-subtitle {
+  color: #6c757d;
+  font-size: 1.1rem;
 }
 
 .feedback-form {
   display: flex;
   flex-direction: column;
+  gap: 1.8rem;
+}
+
+.form-row {
+  display: flex;
   gap: 1.5rem;
 }
 
 .form-group {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  color: black;
+  gap: 0.6rem;
 }
 
 .form-group label {
   font-weight: 600;
-  color: #34495e;
-  font-size: 1.1rem;
+  color: var(--dark);
+  font-size: 1rem;
 }
 
 .form-group input,
 .form-group textarea {
   padding: 1rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
   font-size: 1rem;
-  transition: border-color 0.3s;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #3498db;
+  border-color: var(--primary-light);
+  background-color: white;
+  box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.1);
   outline: none;
 }
 
@@ -65,19 +102,20 @@
 
 .rating-container {
   display: flex;
-  gap: 0.8rem;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
 }
 
 .rating-star {
-  font-size: 2rem;
-  color: #ddd;
+  font-size: 2.2rem;
+  color: var(--star-empty);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .rating-star:hover,
 .rating-star.active {
-  color: #f1c40f;
+  color: var(--star-filled);
   transform: scale(1.1);
 }
 
@@ -88,124 +126,111 @@
 }
 
 .checkbox-group input {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.checkbox-group label {
+  font-weight: normal;
+  color: #495057;
 }
 
 .submit-button {
-  background-color: #3498db;
+  background-color: var(--primary);
   color: white;
-  padding: 1rem;
+  padding: 1.2rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: all 0.3s;
   margin-top: 1rem;
-}
-
-.submit-button:hover {
-  background-color: #2980b9;
-}
-
-.submit-button:disabled {
-  background-color: #95a5a6;
-  cursor: not-allowed;
-}
-
-.feedback-success {
-  text-align: center;
-  padding: 2rem;
-  background-color: #e8f8f5;
-  border-radius: 8px;
-  color: #27ae60;
-}
-
-.feedback-list-container {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  padding: 2.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.loading,
-.no-feedback {
-  text-align: center;
-  color: #7f8c8d;
-  font-size: 1.2rem;
-  padding: 2rem;
-}
-
-.feedback-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 1.5rem;
-}
-
-.feedback-card {
-  background: #f9f9f9;
-  border-radius: 10px;
-  padding: 1.5rem;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.feedback-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-}
-
-.feedback-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
 }
 
-.feedback-name {
-  font-weight: 600;
-  color: black;
-  font-size: 1.1rem;
+.submit-button:hover {
+  background-color: var(--secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(63, 55, 201, 0.3);
 }
 
-.feedback-date {
-  color:  #555;
-  font-size: 0.9rem;
+.submit-button:disabled {
+  background-color: #adb5bd;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
-.feedback-rating {
-  color: #f1c40f;
-  font-size: 1.2rem;
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
 }
 
-.feedback-text {
-   color: black; /* Changed from #34495e */
-  line-height: 1.6;
-  margin-bottom: 0.5rem;
+.feedback-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.2rem;
+  background-color: #e8f8f5;
+  border-radius: 8px;
+  color: #2b8a3e;
+  margin-top: 1.5rem;
+  animation: fadeIn 0.5s ease-out;
 }
 
-.feedback-subscriber {
-  font-size: 0.9rem;
-  color: #27ae60;
-  font-style: italic;
+.feedback-success svg {
+  flex-shrink: 0;
+}
+
+.feedback-success p {
+  font-weight: 500;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 @media (max-width: 768px) {
   .feedback-page {
-    padding: 1rem;
+    padding: 1.5rem;
+    align-items: flex-start;
   }
   
-  .feedback-container,
-  .feedback-list-container {
-    color: black;
+  .feedback-container {
+    padding: 2rem;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+  
+  .feedback-header h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .feedback-container {
     padding: 1.5rem;
   }
   
-  .feedback-grid {
-    grid-template-columns: 1fr;
+  .rating-star {
+    font-size: 1.8rem;
   }
 }

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { db } from './firebase-config';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import './FeedbackForm.css';
 
 const FeedbackForm = () => {
   const [name, setName] = useState('');
@@ -47,76 +48,97 @@ const FeedbackForm = () => {
   };
 
   return (
-    <div className="feedback-form-container">
-      <h2>Share Your Feedback</h2>
-      <form onSubmit={handleSubmit} className="feedback-form">
-        <div className="form-group">
-          <label htmlFor="name">Name</label>
-          <input
-            type="text"
-            id="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
+    <div className="feedback-page">
+      <div className="feedback-container">
+        <div className="feedback-header">
+          <h2>Share Your Feedback</h2>
+          <p className="feedback-subtitle">We value your opinion to help us improve</p>
         </div>
+        
+        <form onSubmit={handleSubmit} className="feedback-form">
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                placeholder="Enter your name"
+              />
+            </div>
 
-        <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-
-        <div className="form-group">
-          <label>Rating</label>
-          <div className="rating-stars">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <span
-                key={star}
-                className={`star ${star <= rating ? 'filled' : ''}`}
-                onClick={() => setRating(star)}
-              >
-                ★
-              </span>
-            ))}
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="your@email.com"
+              />
+            </div>
           </div>
-        </div>
 
-        <div className="form-group">
-          <label htmlFor="feedback">Your Feedback</label>
-          <textarea
-            id="feedback"
-            value={feedback}
-            onChange={(e) => setFeedback(e.target.value)}
-            required
-            rows="5"
-          />
-        </div>
-
-        <div className="form-group checkbox-group">
-          <input
-            type="checkbox"
-            id="subscribe"
-            checked={subscribe}
-            onChange={(e) => setSubscribe(e.target.checked)}
-          />
-          <label htmlFor="subscribe">Subscribe to our newsletter</label>
-        </div>
-
-        <button type="submit" disabled={isSubmitting} className="submit-button">
-          {isSubmitting ? 'Submitting...' : 'Submit Feedback'}
-        </button>
-
-        {submitSuccess && (
-          <div className="success-message">
-            Thank you for your feedback!
+          <div className="form-group">
+            <label>Rating</label>
+            <div className="rating-container">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <span
+                  key={star}
+                  className={`rating-star ${star <= rating ? 'active' : ''}`}
+                  onClick={() => setRating(star)}
+                >
+                  ★
+                </span>
+              ))}
+            </div>
           </div>
-        )}
-      </form>
+
+          <div className="form-group">
+            <label htmlFor="feedback">Your Feedback</label>
+            <textarea
+              id="feedback"
+              value={feedback}
+              onChange={(e) => setFeedback(e.target.value)}
+              required
+              rows="5"
+              placeholder="Share your thoughts with us..."
+            />
+          </div>
+
+          <div className="form-group checkbox-group">
+            <input
+              type="checkbox"
+              id="subscribe"
+              checked={subscribe}
+              onChange={(e) => setSubscribe(e.target.checked)}
+            />
+            <label htmlFor="subscribe">Subscribe to our newsletter</label>
+          </div>
+
+          <button type="submit" disabled={isSubmitting} className="submit-button">
+            {isSubmitting ? (
+              <>
+                <span className="spinner"></span> Submitting...
+              </>
+            ) : (
+              'Submit Feedback'
+            )}
+          </button>
+
+          {submitSuccess && (
+            <div className="feedback-success">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <p>Thank you for your valuable feedback!</p>
+            </div>
+          )}
+        </form>
+      </div>
     </div>
   );
 };
